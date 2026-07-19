@@ -1,0 +1,186 @@
+.camperCard {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  gap: 24px;
+  background-color: var(--white);
+  font-family: var(--font-family);
+}
+
+.camperImage {
+  width: 292px;
+  height: 320px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.camperDetails {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.camperName {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--main);
+}
+
+.camperPrice {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.33;
+  color: var(--main);
+  flex-shrink: 0;
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--main);
+  text-decoration: underline;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--main);
+}
+
+.starIcon {
+  width: 16px;
+  height: 16px;
+  fill: var(--star);
+}
+
+.locationIcon {
+  width: 16px;
+  height: 16px;
+  fill: var(--main);
+}
+
+.description {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.badgeGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  background-color: var(--bg-card);
+  border-radius: var(--radius-pill);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--main);
+  text-transform: capitalize;
+}
+
+.badgeIcon {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.showMoreBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--grey-green);
+  color: var(--white);
+  padding: 16px 40px;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+  align-self: flex-start;
+  margin-top: auto;
+  transition: background-color 0.2s ease;
+  text-decoration: none;
+}
+
+.showMoreBtn:hover {
+  background-color: var(--green-hover);
+}
+
+@media (max-width: 768px) {
+  .camperCard {
+    flex-direction: column;
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .camperImage {
+    width: 100%;
+    height: 240px;
+  }
+
+  .camperName,
+  .camperPrice {
+    font-size: 20px;
+  }
+
+  .showMoreBtn {
+    width: 100%;
+    align-self: stretch;
+  }
+}
+
+@media (max-width: 480px) {
+  .cardHeader {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .metaRow {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .badge {
+    font-size: 14px;
+    padding: 8px 14px;
+  }
+}

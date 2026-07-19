@@ -1,0 +1,85 @@
+.bookCard {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 24px;
+  background-color: var(--white);
+  font-family: var(--font-family);
+}
+
+.bookTitle {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--main);
+  margin-bottom: 8px;
+}
+
+.bookSubtitle {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.bookForm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.formInput {
+  width: 100%;
+  padding: 18px;
+  background-color: var(--bg-light);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--main);
+  outline: none;
+  box-sizing: border-box;
+}
+
+.inputError {
+  border-color: var(--error);
+  background-color: var(--error-bg);
+}
+
+.errorLabel {
+  color: var(--error);
+  font-size: 14px;
+  line-height: 1.33;
+  padding-left: 4px;
+}
+
+.sendBtn {
+  background-color: var(--grey-green);
+  color: var(--white);
+  padding: 16px 60px;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+  align-self: flex-start;
+  margin-top: 10px;
+  transition: background-color 0.2s ease;
+}
+
+.sendBtn:hover {
+  background-color: var(--green-hover);
+}
+
+@media (max-width: 768px) {
+  .sendBtn {
+    width: 100%;
+    align-self: stretch;
+  }
+}

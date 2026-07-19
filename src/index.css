@@ -1,0 +1,85 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  --font-family: "Inter", sans-serif;
+  --white: #ffffff;
+  --main: #101828;
+  --text-secondary: #475467;
+  --text-muted: #667085;
+  --grey-green: #829b91;
+  --green-hover: #6d847b;
+  --grey--green: #829b91;
+  --inputs: #ffffff;
+  --bg-light: #f7f7f7;
+  --bg-card: #f2f4f7;
+  --border: #d0d5dd;
+  --border-light: #eaecf0;
+  --error: #e44848;
+  --error-bg: #fef3f2;
+  --star: #ffc107;
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 200px;
+  --max-width: 1440px;
+  --header-height: 72px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--main);
+  background-color: var(--white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+input {
+  font-family: inherit;
+}

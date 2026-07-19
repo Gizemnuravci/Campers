@@ -1,0 +1,35 @@
+.list {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.link {
+  display: inline-flex;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  transition: color 0.3s ease;
+  text-decoration: none;
+}
+
+.link:hover,
+.link:focus-visible {
+  color: var(--main);
+}
+
+.active {
+  color: var(--main);
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .list {
+    gap: 20px;
+  }
+
+  .link {
+    font-size: 14px;
+  }
+}

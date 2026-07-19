@@ -1,0 +1,21 @@
+.appWrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--white);
+  font-family: var(--font-family);
+}
+
+.mainContent {
+  flex: 1;
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .mainContent {
+    max-width: 100%;
+  }
+}

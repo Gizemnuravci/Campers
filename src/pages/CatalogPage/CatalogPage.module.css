@@ -1,0 +1,196 @@
+.catalogWrapper {
+  display: flex;
+  gap: 64px;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 40px 64px;
+  background-color: var(--white);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.sidebar {
+  width: 360px;
+  flex-shrink: 0;
+  background: var(--bg-light);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  height: fit-content;
+}
+
+.contentArea {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  min-width: 0;
+}
+
+.emptyState {
+  background-color: var(--bg-light);
+  border-radius: var(--radius-lg);
+  padding: 64px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  min-height: 500px;
+}
+
+.emptyImage {
+  width: min(488px, 100%);
+  max-width: 488px;
+  height: auto;
+  aspect-ratio: 488 / 463;
+  object-fit: contain;
+  opacity: 1;
+  margin-bottom: 24px;
+}
+
+.emptyTitle {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--main);
+  margin-bottom: 12px;
+}
+
+.emptyDescription {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+}
+
+.emptyBtnGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}
+
+.clearBtn {
+  background-color: var(--white);
+  color: var(--main);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 12px 28px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.clearBtn:hover {
+  background-color: var(--bg-light);
+}
+
+.viewAllBtn {
+  background-color: var(--grey-green);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 12px 28px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.viewAllBtn:hover {
+  background-color: var(--green-hover);
+}
+
+.loadMoreBtn {
+  align-self: center;
+  background-color: var(--white);
+  color: var(--main);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 14px 48px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  width: 100%;
+  max-width: 400px;
+}
+
+.loadMoreBtn:hover {
+  background-color: var(--bg-light);
+}
+
+.btnIcon {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--main);
+  stroke-width: 4px;
+}
+
+.errorText {
+  color: var(--error);
+  font-weight: 500;
+  text-align: center;
+}
+
+@media (max-width: 1024px) {
+  .catalogWrapper {
+    gap: 32px;
+    padding: 32px 32px;
+  }
+
+  .sidebar {
+    width: 300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .catalogWrapper {
+    flex-direction: column;
+    padding: 24px 20px;
+    gap: 24px;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  .emptyImage {
+    width: min(360px, 100%);
+  }
+
+  .emptyState {
+    padding: 48px 24px;
+    min-height: 400px;
+  }
+
+  .emptyTitle {
+    font-size: 20px;
+  }
+
+  .emptyDescription {
+    font-size: 14px;
+  }
+
+  .emptyBtnGroup {
+    flex-direction: column;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .clearBtn,
+  .viewAllBtn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .catalogWrapper {
+    padding: 16px;
+  }
+}

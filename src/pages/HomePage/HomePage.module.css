@@ -1,0 +1,92 @@
+.heroWrapper {
+  background-image:
+    linear-gradient(rgba(16, 24, 40, 0.35), rgba(16, 24, 40, 0.35)),
+    url("../../assets/campers.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: calc(100vh - var(--header-height));
+  display: flex;
+  align-items: center;
+  padding: 0 64px;
+  font-family: var(--font-family);
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
+.heroContent {
+  max-width: 571px;
+}
+
+.heroTitle {
+  font-size: 48px;
+  font-weight: 600;
+  color: var(--inputs);
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.heroSubtitle {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--inputs);
+  margin-bottom: 40px;
+}
+
+.heroBtn {
+  background-color: var(--grey-green);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 16px 48px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.heroBtn:hover {
+  background-color: var(--green-hover);
+}
+
+@media (max-width: 768px) {
+  .heroWrapper {
+    padding: 0 32px;
+    min-height: calc(100vh - var(--header-height));
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .heroContent {
+    max-width: 100%;
+  }
+
+  .heroTitle {
+    font-size: 36px;
+  }
+
+  .heroSubtitle {
+    font-size: 18px;
+    margin-bottom: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .heroWrapper {
+    padding: 0 20px;
+  }
+
+  .heroTitle {
+    font-size: 28px;
+  }
+
+  .heroSubtitle {
+    font-size: 16px;
+  }
+
+  .heroBtn {
+    width: 100%;
+    max-width: 280px;
+  }
+}
