@@ -15,7 +15,7 @@ import {
 } from "../../redux/filters/selectors";
 import css from "./Filters.module.css";
 
-export default function Filters() {
+export default function Filters({ onFilterChange }) {
   const dispatch = useDispatch();
   const location = useSelector(selectLocationFilter);
   const form = useSelector(selectFormFilter);
@@ -24,6 +24,12 @@ export default function Filters() {
 
   const handleClear = () => {
     dispatch(clearFilters());
+    onFilterChange?.();
+  };
+
+  const handleFilterInput = (callback) => {
+    callback();
+    onFilterChange?.();
   };
 
   return (
@@ -42,7 +48,11 @@ export default function Filters() {
             placeholder="Kyiv"
             className={css.locationInput}
             value={location}
-            onChange={(e) => dispatch(setLocationFilter(e.target.value))}
+            onChange={(e) =>
+              handleFilterInput(() =>
+                dispatch(setLocationFilter(e.target.value)),
+              )
+            }
           />
         </div>
       </div>
@@ -67,7 +77,7 @@ export default function Filters() {
                 name="form"
                 value={value}
                 checked={form === value}
-                onChange={() => dispatch(setFormFilter(value))}
+                onChange={() => handleFilterInput(() => dispatch(setFormFilter(value)))}
               />
               {label}
             </label>
@@ -91,7 +101,7 @@ export default function Filters() {
                 name="engine"
                 value={value}
                 checked={engine === value}
-                onChange={() => dispatch(setEngineFilter(value))}
+                onChange={() => handleFilterInput(() => dispatch(setEngineFilter(value)))}
               />
               {label}
             </label>
@@ -113,7 +123,9 @@ export default function Filters() {
                 name="transmission"
                 value={value}
                 checked={transmission === value}
-                onChange={() => dispatch(setTransmissionFilter(value))}
+                onChange={() =>
+                  handleFilterInput(() => dispatch(setTransmissionFilter(value)))
+                }
               />
               {label}
             </label>

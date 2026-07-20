@@ -22,31 +22,35 @@ export default function CatalogPage() {
   const isLoading = useSelector(selectIsLoading);
   const error = useSelector(selectError);
   const [visibleCount, setVisibleCount] = useState(ITEMS_PER_PAGE);
+  const safeFilteredCampers = Array.isArray(filteredCampers)
+    ? filteredCampers
+    : [];
 
   useEffect(() => {
     dispatch(fetchCampers());
   }, [dispatch]);
 
-  useEffect(() => {
+  const handleFiltersChange = () => {
     setVisibleCount(ITEMS_PER_PAGE);
-  }, [filteredCampers]);
+  };
 
   const handleClearFilters = () => {
     dispatch(clearFilters());
+    handleFiltersChange();
   };
 
   const handleLoadMore = () => {
     setVisibleCount((prevCount) => prevCount + ITEMS_PER_PAGE);
   };
 
-  const hasCampers = filteredCampers && filteredCampers.length > 0;
-  const visibleCampers = filteredCampers.slice(0, visibleCount);
-  const hasMoreCampers = visibleCount < filteredCampers.length;
+  const hasCampers = safeFilteredCampers.length > 0;
+  const visibleCampers = safeFilteredCampers.slice(0, visibleCount);
+  const hasMoreCampers = visibleCount < safeFilteredCampers.length;
 
   return (
     <div className={css.catalogWrapper}>
       <aside className={css.sidebar}>
-        <Filters />
+        <Filters onFilterChange={handleFiltersChange} />
       </aside>
 
       <main className={css.contentArea}>

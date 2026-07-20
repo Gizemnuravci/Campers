@@ -96,9 +96,11 @@
 
 .badgeGroup {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
   margin-bottom: 24px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
 }
 
 .badge {
@@ -113,6 +115,7 @@
   line-height: 1.5;
   color: var(--main);
   text-transform: capitalize;
+  white-space: nowrap;
 }
 
 .badgeIcon {

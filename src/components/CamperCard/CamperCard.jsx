@@ -2,29 +2,41 @@ import { Link } from "react-router-dom";
 import symbol from "../../assets/symbol.svg";
 import css from "./CamperCard.module.css";
 
-const badgeIconMap = {
-  engine: {
-    diesel: "icon-Icons",
-    petrol: "icon-Vector-1",
-    hybrid: "icon-Vector-2",
-    electric: "icon-Vector-4",
-  },
-  transmission: {
-    automatic: "icon-Vector-4",
-    manual: "icon-Vector-3",
-  },
-  form: {
-    alcove: "icon-Vector-3",
-    panelVan: "icon-Vector-4",
-    integrated: "icon-Vector-1",
-    semiIntegrated: "icon-Vector-2",
-  },
-};
-
-const getBadgeIcon = (group, value) => badgeIconMap[group]?.[value] || "icon-Vector-4";
-
 export default function CamperCard({ camper }) {
   if (!camper) return null;
+
+  const badgeConfigs = [
+    ...(camper.engine
+      ? [
+          {
+            key: "engine",
+            value: camper.engine,
+            label: camper.engine,
+            iconName: "icon-Icons",
+          },
+        ]
+      : []),
+    ...(camper.transmission
+      ? [
+          {
+            key: "transmission",
+            value: camper.transmission,
+            label: camper.transmission,
+            iconName: "icon-Vector-4",
+          },
+        ]
+      : []),
+    ...(camper.form
+      ? [
+          {
+            key: "form",
+            value: camper.form,
+            label: camper.form === "alcove" ? "Alcove" : camper.form,
+            iconName: "icon-Vector-3",
+          },
+        ]
+      : []),
+  ];
 
   return (
     <article className={css.camperCard}>
@@ -58,39 +70,14 @@ export default function CamperCard({ camper }) {
         <p className={css.description}>{camper.description}</p>
 
         <div className={css.badgeGroup}>
-          {camper.engine && (
-            <span className={css.badge}>
+          {badgeConfigs.map((badge) => (
+            <span key={`${badge.key}-${badge.value}`} className={css.badge}>
               <svg className={css.badgeIcon} aria-hidden="true">
-                <use
-                  xlinkHref={`${symbol}#${getBadgeIcon("engine", camper.engine)}`}
-                ></use>
+                <use xlinkHref={`${symbol}#${badge.iconName}`}></use>
               </svg>
-              {camper.engine}
+              {badge.label}
             </span>
-          )}
-          {camper.transmission && (
-            <span className={css.badge}>
-              <svg className={css.badgeIcon} aria-hidden="true">
-                <use
-                  xlinkHref={`${symbol}#${getBadgeIcon(
-                    "transmission",
-                    camper.transmission,
-                  )}`}
-                ></use>
-              </svg>
-              {camper.transmission}
-            </span>
-          )}
-          {camper.form && (
-            <span className={css.badge}>
-              <svg className={css.badgeIcon} aria-hidden="true">
-                <use
-                  xlinkHref={`${symbol}#${getBadgeIcon("form", camper.form)}`}
-                ></use>
-              </svg>
-              {camper.form === "alcove" ? "Alcove" : camper.form}
-            </span>
-          )}
+          ))}
         </div>
 
         <Link to={`/catalog/${camper.id}`} className={css.showMoreBtn}>
