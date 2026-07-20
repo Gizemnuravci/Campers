@@ -7,9 +7,12 @@ import {
 } from "../filters/selectors.js";
 
 export const selectCampers = (state) => state.campers.items;
+export const selectFavoriteIds = (state) => state.campers.favorites || [];
 export const selectIsLoading = (state) =>
   state.campers.isLoading || state.campers.loading || false;
 export const selectError = (state) => state.campers.error;
+export const selectIsFavorite = (camperId) => (state) =>
+  selectFavoriteIds(state).includes(String(camperId));
 
 export const selectFilteredCampers = createSelector(
   [

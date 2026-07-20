@@ -168,6 +168,73 @@
   stroke-width: 4px;
 }
 
+.favoritesPanel {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.favoritesTitle {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--main);
+}
+
+.emptyFavorites {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.favoriteList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.favoriteItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background-color: var(--bg-card);
+  border-radius: var(--radius-md);
+}
+
+.favoriteLabel {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--main);
+}
+
+.removeFavoriteButton {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--main);
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.removeFavoriteButton:hover {
+  border-color: var(--grey-green);
+  color: var(--grey-green);
+}
+
 @media (max-width: 768px) {
   .filterColumn {
     gap: 20px;

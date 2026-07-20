@@ -7,6 +7,22 @@ const campersSlice = createSlice({
     items: [],
     isLoading: false,
     error: null,
+    favorites: [],
+  },
+  reducers: {
+    toggleFavorite: (state, action) => {
+      const favoriteId = String(action.payload);
+      const isFavorite = state.favorites.includes(favoriteId);
+
+      state.favorites = isFavorite
+        ? state.favorites.filter((id) => id !== favoriteId)
+        : [...state.favorites, favoriteId];
+    },
+    initializeFavorites: (state, action) => {
+      state.favorites = Array.isArray(action.payload)
+        ? action.payload.map((id) => String(id))
+        : [];
+    },
   },
 
   extraReducers: (builder) => {
@@ -26,4 +42,5 @@ const campersSlice = createSlice({
   },
 });
 
+export const { toggleFavorite, initializeFavorites } = campersSlice.actions;
 export const campersReducer = campersSlice.reducer;

@@ -13,6 +13,11 @@ import {
   selectEngineFilter,
   selectTransmissionFilter,
 } from "../../redux/filters/selectors";
+import {
+  selectFavoriteIds,
+  selectCampers,
+} from "../../redux/campers/campersSelectors";
+import { toggleFavorite } from "../../redux/campers/campersSlice";
 import css from "./Filters.module.css";
 
 export default function Filters({ onFilterChange }) {
@@ -21,10 +26,16 @@ export default function Filters({ onFilterChange }) {
   const form = useSelector(selectFormFilter);
   const engine = useSelector(selectEngineFilter);
   const transmission = useSelector(selectTransmissionFilter);
+  const favoriteIds = useSelector(selectFavoriteIds);
+  const campers = useSelector(selectCampers);
 
   const handleClear = () => {
     dispatch(clearFilters());
     onFilterChange?.();
+  };
+
+  const handleRemoveFavorite = (id) => {
+    dispatch(toggleFavorite(id));
   };
 
   const handleFilterInput = (callback) => {
@@ -148,6 +159,35 @@ export default function Filters({ onFilterChange }) {
           Clear filters
         </button>
       </div>
+
+      <section className={css.favoritesPanel}>
+        <h3 className={css.favoritesTitle}>My favorites</h3>
+        {favoriteIds.length === 0 ? (
+          <p className={css.emptyFavorites}>
+            Beğendikleriniz burada görünecek.
+          </p>
+        ) : (
+          <ul className={css.favoriteList}>
+            {favoriteIds.map((id) => {
+              const camper = campers.find((item) => String(item.id) === String(id));
+              return (
+                <li key={id} className={css.favoriteItem}>
+                  <span className={css.favoriteLabel}>
+                    {camper ? camper.name : `Camper ${id}`}
+                  </span>
+                  <button
+                    type="button"
+                    className={css.removeFavoriteButton}
+                    onClick={() => handleRemoveFavorite(id)}
+                  >
+                    Kaldır
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </section>
     </div>
   );
 }

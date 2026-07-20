@@ -38,6 +38,46 @@
   color: var(--main);
 }
 
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.favoriteButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background-color: var(--white);
+  color: var(--text-secondary);
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.favoriteButton:hover {
+  border-color: var(--grey-green);
+  color: var(--grey-green);
+}
+
+.favoriteButtonActive {
+  background-color: var(--grey-green);
+  border-color: var(--grey-green);
+  color: var(--white);
+}
+
+.favoriteIcon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
 .camperPrice {
   font-size: 24px;
   font-weight: 600;
