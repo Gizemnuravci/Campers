@@ -20,6 +20,7 @@ export default function Booking() {
       setErrors(newErrors);
     } else {
       setErrors({});
+      setFormData({ name: "", email: "" });
       alert("Booking successful!");
     }
   };
